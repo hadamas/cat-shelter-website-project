@@ -32,7 +32,7 @@ export const cards: DonationCard[] = [
     icon: "pix",
     title: "Doação por Pix",
     description: "Faça uma doação pontual de qualquer valor. É rápido e ajuda nas despesas do dia a dia do gatil.",
-    copy: { label: "Chave Pix (CPF)", value: contactInfo.pixKey },
+    copy: { label: "Chave Pix (e-mail)", value: contactInfo.pixKey },
   },
   {
     // âncora usada pelo card "Apadrinhe um gatinho" da página Quem Somos (/como-ajudar/doacao#apadrinhe)

@@ -53,7 +53,8 @@ export const contactInfo = {
   whatsappLabel: "(21) 98775-5777",
   /** mensagem que já aparece escrita quando a pessoa abre a conversa pelo site */
   whatsappMessage: "Olá! Vim pelo site do Gatos de Francisca e gostaria de mais informações.",
-  pixKey: "095.402.357-90",
+  /** chave Pix (e-mail), recebida pela InfinitePay */
+  pixKey: "gatosdefrancisca@jim.com",
 };
 
 // Link do WhatsApp que abre a conversa com uma mensagem pronta.
