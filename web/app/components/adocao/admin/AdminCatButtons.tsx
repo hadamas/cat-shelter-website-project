@@ -3,9 +3,10 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { useAuth } from "@/app/components/auth/AuthProvider";
-import { PencilIcon, PlusIcon } from "@/app/components/icons";
+import { InstagramIcon, PencilIcon, PlusIcon } from "@/app/components/icons";
 import type { Cat } from "@/app/lib/cats";
 import CatFormModal from "./CatFormModal";
+import CatPostModal from "./post/CatPostModal";
 
 const LIST_PATH = "/como-ajudar/adote";
 
@@ -46,6 +47,52 @@ export function AddCatButton() {
   );
 }
 
+const iconButton =
+  "grid size-9 place-items-center rounded-full bg-white/95 text-main-brown shadow-md transition-colors hover:bg-main-blue hover:text-white";
+const fullButton =
+  "inline-flex items-center gap-2 rounded-full border border-main-blue px-4 py-2 text-sm font-bold text-main-blue transition-colors hover:bg-main-blue hover:text-white";
+
+// Botões de admin sobre a foto do card: gerar post (Instagram) e editar.
+export function AdminCatActions({ cat }: { cat: Cat }) {
+  const token = useAdminToken();
+  if (!token) return null;
+  return (
+    <div className="absolute right-2 top-2 z-10 flex gap-2">
+      <PostCatButton cat={cat} />
+      <EditCatButton cat={cat} />
+    </div>
+  );
+}
+
+// Gerar os posts de divulgação para o Instagram com as molduras do gatil.
+export function PostCatButton({ cat, variant = "icon" }: { cat: Cat; variant?: "icon" | "full" }) {
+  const token = useAdminToken();
+  const [open, setOpen] = useState(false);
+  if (!token) return null;
+
+  return (
+    <>
+      {variant === "icon" ? (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          aria-label={`Gerar post de ${cat.name} para o Instagram`}
+          title="Gerar post"
+          className={iconButton}
+        >
+          <InstagramIcon width={16} height={16} />
+        </button>
+      ) : (
+        <button type="button" onClick={() => setOpen(true)} className={fullButton}>
+          <InstagramIcon width={15} height={15} />
+          Gerar post
+        </button>
+      )}
+      {open && <CatPostModal cat={cat} onClose={() => setOpen(false)} />}
+    </>
+  );
+}
+
 // Botão de editar um gatinho: no card (ícone de lápis) ou na página do gato.
 export function EditCatButton({ cat, variant = "icon" }: { cat: Cat; variant?: "icon" | "full" }) {
   const token = useAdminToken();
@@ -72,7 +119,7 @@ export function EditCatButton({ cat, variant = "icon" }: { cat: Cat; variant?: "
           onClick={() => setOpen(true)}
           aria-label={`Editar ${cat.name}`}
           title="Editar"
-          className="absolute right-2 top-2 z-10 grid size-9 place-items-center rounded-full bg-white/95 text-main-brown shadow-md transition-colors hover:bg-main-blue hover:text-white"
+          className={iconButton}
         >
           <PencilIcon width={16} height={16} />
         </button>
@@ -80,7 +127,7 @@ export function EditCatButton({ cat, variant = "icon" }: { cat: Cat; variant?: "
         <button
           type="button"
           onClick={() => setOpen(true)}
-          className="inline-flex items-center gap-2 rounded-full border border-main-blue px-4 py-2 text-sm font-bold text-main-blue transition-colors hover:bg-main-blue hover:text-white"
+          className={fullButton}
         >
           <PencilIcon width={15} height={15} />
           Editar

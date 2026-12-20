@@ -77,6 +77,10 @@ existing visual identity.
   automatic resizing to WebP, date pickers, tag inputs for vet care and personality, story with a
   character counter, "adopted" switch). Adopted cats leave the listing but stay in the database
   (there is no delete). Pages update instantly through on-demand cache revalidation
+- **Instagram post generator**: admins pick a cat's photos and get ready-to-post 1080×1350 images
+  in the shelter's frames (cover with name and an info bar that fits up to 4 items, plus two themes
+  for the other photos), drag-to-frame and zoom, a generated caption with hashtags, and download or
+  native share straight to Instagram. Rendered in the browser with `<canvas>`
 - **Shop ("Lojinha")**: product cards with swipeable photos, limited-edition tag, sale prices,
   sorting, a page for each product (color/size options, quantity, stock warnings) and a shopping
   bag saved in the browser, with a floating button and a side drawer. Admins add, edit and delete

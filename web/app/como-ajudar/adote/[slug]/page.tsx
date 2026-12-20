@@ -7,7 +7,7 @@ import DetailSkeleton from "@/app/components/ui/DetailSkeleton";
 import ButtonLink from "@/app/components/ui/ButtonLink";
 import PhotoGallery from "@/app/components/adocao/PhotoGallery";
 import SexBadge from "@/app/components/adocao/SexBadge";
-import { EditCatButton } from "@/app/components/adocao/admin/AdminCatButtons";
+import { EditCatButton, PostCatButton } from "@/app/components/adocao/admin/AdminCatButtons";
 import {
   ArrowRightIcon,
   CakeIcon,
@@ -83,7 +83,10 @@ async function CatContent({ params }: Props) {
         <div>
           <div className="flex items-center justify-between gap-3">
             <SexBadge sex={cat.sex} showLabel />
-            <EditCatButton cat={cat} variant="full" />
+            <div className="flex flex-wrap justify-end gap-2">
+              <PostCatButton cat={cat} variant="full" />
+              <EditCatButton cat={cat} variant="full" />
+            </div>
           </div>
 
           <dl className="mt-6 grid grid-cols-3 gap-2 sm:gap-3 md:grid-cols-1 lg:grid-cols-3">
